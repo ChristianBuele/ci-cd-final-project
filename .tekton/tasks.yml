@@ -77,6 +77,12 @@ spec:
         #!/bin/sh
         set -e
         echo "Installing dependencies..."
+        echo "Directorio actual:"
+        pwd
+        echo "Workspace de ESLint: $(workspaces.source.path)"
+        ls -la "$(workspaces.source.path)"
+        echo "Lockfile que lee Node:"
+        node -p 'require("./package-lock.json").lockfileVersion'
         npm ci
         echo "Running Jest tests..."
         npm test $(params.args)
